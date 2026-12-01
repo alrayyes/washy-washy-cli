@@ -23,7 +23,7 @@
     "mutation": "stryker run",
     "new-config": "bun run scripts/new-config.ts",
     "prepare": "lefthook install",
-    "prose:sync": "bun run scripts/install-vale.ts && .tools/vale sync",
+    "prose:sync": "bun run scripts/install-vale.ts && PATH=\".tools:$PATH\" ./scripts/sync-vale-styles.sh",
     "screenshots": "bun run scripts/screenshots.ts",
     "test": "bun test",
     "typecheck": "tsc --noEmit",
