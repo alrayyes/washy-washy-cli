@@ -14,17 +14,15 @@ read is in [ENVIRONMENT.md](ENVIRONMENT.md).
 
 ```sh
 bun install --frozen-lockfile
-bun run prose:sync      # fetches Vale and its style packages into .tools/
 ```
 
-`bun install` puts the git hooks in place: lefthook is pinned like every other
+Running `bun install` puts the git hooks in place, because lefthook is pinned like every other
 tool here and the `prepare` script runs `lefthook install`, so there's no step to
-forget and no clone that quietly has no hooks. `prose:sync` is separate because
-Vale is a Go binary rather than a package — it checks the release against its own
-checksums, and it wants network access and `tar`, once.
+forget and no clone that quietly has no hooks. Vale, LTeX and gitleaks run from
+pinned Docker images, so Docker has to be running.
 
-[gitleaks](https://github.com/gitleaks/gitleaks) has to be on your `PATH` too,
-since the hooks call it and it doesn't come from npm. It scans the staged
+[gitleaks](https://github.com/gitleaks/gitleaks) runs from the image
+`.github/gitleaks/Dockerfile` pins, so Docker has to be running too. It scans the staged
 changes on every commit and the whole history on every push, and CI scans the
 whole history again on every pull request.
 
@@ -54,8 +52,7 @@ drum; that logic lives one dependency bump away in the packages themselves.
   part of a run: `new-config.ts` and `validate-config.ts` back the
   `new-config`/`validate-config` `package.json` scripts, `screenshots.ts`
   re-shoots the README's PNGs, and
-  `install-vale.ts`/`lint-prose-ltex.ts`/`vale-release.ts` are the prose
-  tooling described above.
+  `lint-ltex.sh` and `vale.sh` run the prose tools from their pinned images.
 - **`data/`** — `washy-washy.json` is your own config, gitignored;
   `washy-washy.json.dist` is the committed example both the tool and CI fall
   back to; `machine.json.dist` is an older fixture kept only because tests
@@ -66,9 +63,9 @@ drum; that logic lives one dependency bump away in the packages themselves.
 - **`test/`** — acceptance (`generate.test.ts`), unit (`config.test.ts`,
   `mixing.test.ts`, `machine.test.ts`), and staleness
   (`screenshots.test.ts`) coverage, as laid out under [Tests](#tests) below.
-- **`styles/`** — Vale's style packages, fetched by `bun run prose:sync`
-  rather than hand-edited; `styles/config/vocabularies/House/` is the one
-  directory here that is actually ours.
+- **`styles/`** — Vale's vocabulary;
+  `styles/config/vocabularies/House/` is the one directory here that is
+  actually ours. The Google and proselint packages come with the Vale image.
 
 ### Data flow
 
@@ -159,19 +156,17 @@ it, which is the point:
   LanguageTool: grammar, spelling, punctuation, the phonetic article. These have
   a right answer, so the `ltex` job blocks the run. It reports findings with exit
   code **3**, not 1, which is worth knowing before you write anything that tests
-  for a number. `bun run lint:prose:ltex` (`scripts/lint-prose-ltex.ts`) is what
-  both `pre-push` and CI actually call, so the two can't drift — it stays out of
-  `pre-commit` specifically, since it's a 300 MB download carrying its own Java
-  runtime, cached under `$XDG_CACHE_HOME` and still more than a _commit_ should
-  wait on even once cached.
+  for a number. `bun run lint:prose:ltex` (`scripts/lint-ltex.sh`) is what
+  both `pre-push` and CI actually call, so the two can't drift. It runs the
+  image `.github/ltex/Dockerfile` pins, and stays out of `pre-commit`
+  specifically, since it starts a JVM and is still more than a _commit_ should
+  wait on.
 - **Style** — [Vale](https://vale.sh) with the Google and proselint packages:
   house voice, wordiness, clichés. This is advice, and Vale exits non-zero only
   on error-severity alerts, so its warnings are reported without blocking. It is
-  fast, so the commit hook runs it too, but only at error level. It arrives
-  through `scripts/install-vale.ts` rather than the `@vvago/vale` npm package:
-  that package downloads its binary from a postinstall that shells out to `node`,
-  a Bun runner has no Node, so it installs an empty `bin/` and says nothing until
-  the linter is called, and the shell answers 127.
+  fast, so the commit hook runs it too, but only at error level. It runs
+  from the `ghcr.io/alrayyes/vale` image `.github/vale/Dockerfile` pins, through
+  `scripts/vale.sh`, which carries the Google and proselint packages.
 
 `.vale.ini` and `.ltex.json` each say why a rule was turned off. The short
 version: spelling belongs to LTeX alone, because two tools underlining the same

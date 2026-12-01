@@ -209,22 +209,14 @@ jobs:
 
   # Mechanics. LanguageTool's rule database — grammar, spelling, punctuation,
   # the phonetic article — and mechanics have a right answer, so this blocks.
-  # scripts/lint-prose-ltex.ts is the same script pre-push runs, so the two
-  # cannot drift; actions/cache persists its ~300 MB download (keyed on the
-  # pinned version) across runs the way a local machine's own disk would.
+  # scripts/lint-ltex.sh is the same script pre-push runs, so the two cannot
+  # drift. It runs the ltex-cli-plus image .github/ltex/Dockerfile pins.
   ltex:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
-        with:
-          bun-version: 1.4.3
-      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: ~/.cache/ltex
-          key: ltex-18.7.0
-      - run: bun run lint:prose:ltex
+      - run: ./scripts/lint-ltex.sh
 
   # Style. House voice, weasel words, wordiness, undefined jargon. Advice
   # rather than a verdict: Vale exits non-zero only on error-severity alerts,
@@ -238,8 +230,6 @@ jobs:
         with:
           bun-version: 1.4.3
       - run: bun install --frozen-lockfile
-      - run: ./scripts/test-sync-vale-styles.sh
-      - run: bun run prose:sync
       - run: bun run lint:prose:advice
 
   # hadolint reads the Dockerfile without a daemon. It catches an unpinned

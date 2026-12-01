@@ -32,7 +32,6 @@ other one.
   `Dockerfile` that lints and does not work fails there; releases push it to GHCR
 - `bun run check` — every linter, `tsc --noEmit` and the tests, in that order
 - `bun run format` — Prettier over the Markdown and YAML; it owns those and nothing else
-- `bun run prose:sync` — fetch Vale's style packages; needed once before `check` works
 - `bun test test/config.test.ts` — one file, when iterating
 
 ## Gotchas

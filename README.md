@@ -262,7 +262,7 @@ overwrite a file that is already there.
 Every config also opens with a `$schema` line pointing at
 [`@washy-washy/core`'s published JSON Schema](https://cdn.jsdelivr.net/npm/@washy-washy/core/schema/config.schema.json),
 so an editor that reads `$schema` (VS Code among them) autocompletes field
-names and flags an obviously wrong shape as you type, before you even run
+names and flags a wrong shape as you type, before you even run
 the tool. Check your work at any point, or as a CI-style check on its own:
 
 ```sh
