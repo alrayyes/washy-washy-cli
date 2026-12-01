@@ -41,6 +41,7 @@ logs
 .tools
 styles/Google
 styles/proselint
+styles/.vale-packages
 
 # `nix build`'s own output symlink.
 /result
