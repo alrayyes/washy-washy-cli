@@ -4,7 +4,7 @@ pre-commit:
   jobs:
     # The index, not the working tree: what is about to be committed.
     - name: gitleaks
-      run: gitleaks git --staged --redact --no-banner
+      run: ./scripts/hook-tool.sh gitleaks git --staged --redact --no-banner
     - name: biome
       glob: "*.{js,jsx,ts,tsx,json,jsonc,css}"
       run: bunx --bun biome check --write --no-errors-on-unmatched --files-ignore-unknown=true {staged_files}
@@ -53,7 +53,7 @@ pre-commit:
       exclude:
         - CHANGELOG.md
         - ".claude/**"
-      run: .tools/vale --minAlertLevel=error {staged_files}
+      run: ./scripts/vale.sh --minAlertLevel=error {staged_files}
 
 commit-msg:
   jobs:
@@ -68,10 +68,13 @@ commit-msg:
 pre-push:
   parallel: true
   jobs:
+    - name: hook-tool-test
+      run: ./scripts/test-hook-tool.sh
+
     # The whole history rather than the unpushed range: it takes well under a
     # second at this size, and CI does the same (rules/secrets.md).
     - name: gitleaks
-      run: gitleaks git --redact --no-banner
+      run: ./scripts/hook-tool.sh gitleaks git --redact --no-banner
     - name: biome
       run: bun run lint
     - name: markdownlint
@@ -80,13 +83,12 @@ pre-push:
       run: bun run lint:package-json
     - name: yaml
       run: bun run lint:yaml
-    # A fake vale and sleep, so it needs no network.
-    - name: vale-sync-test
-      run: ./scripts/test-sync-vale-styles.sh
     - name: vale
       run: bun run lint:prose
     - name: ltex
       run: bun run lint:prose:ltex
+    - name: ltex-test
+      run: ./scripts/test-lint-ltex.sh && ./scripts/hook-tool.sh shellcheck scripts/lint-ltex.sh scripts/test-lint-ltex.sh
     - name: config
       run: bun run validate-config
     - name: typecheck

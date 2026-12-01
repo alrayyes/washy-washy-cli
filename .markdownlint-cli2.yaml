@@ -35,9 +35,6 @@ ignores:
   # can still get its own nested copy when versions conflict.
   - "**/node_modules/**"
   - "out/**"
-  # Vendored by `vale sync`. Generated text belongs to nobody.
-  - "styles/Google/**"
-  - "styles/proselint/**"
   # Vendored by `openspec init`/`openspec update`. Same reasoning: generated
   # skill and command docs belong to the OpenSpec CLI, not to this repo's
   # prose conventions.

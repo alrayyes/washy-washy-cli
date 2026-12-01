@@ -9,8 +9,7 @@ rather than by a private disclosure.
 That said, it does run input you did not write through a PDF renderer, and it
 downloads pinned tooling over the network at install time. If you
 find something that matters — a crafted config file that escapes the
-renderer, a problem in the way `scripts/install-vale.ts` fetches and
-verifies its binary — report it privately through
+renderer, a problem in the way a pinned tool image is built — report it privately through
 [GitHub's security advisories](https://github.com/alrayyes/washy-washy-cli/security/advisories/new)
 rather than in a public issue. Expect an initial response within 5 business
 days.

@@ -8,9 +8,7 @@
       "!reports",
       "!**/dist",
       "!**/*.md",
-      "!**/reports",
-      "!styles/Google",
-      "!styles/proselint"
+      "!**/reports"
     ]
   },
   "formatter": {
