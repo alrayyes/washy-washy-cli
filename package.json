@@ -31,7 +31,8 @@
   "overrides": {
     "@react-pdf/font": "4.0.11",
     "katex": "0.18.2",
-    "qs": "6.16.0"
+    "minimatch": "11.0.9",
+    "qs": "6.17.1"
   },
   "dependencies": {
     "@washy-washy/core": "2.0.1",
