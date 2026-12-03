@@ -26,6 +26,10 @@ pinned Docker images, so Docker has to be running.
 changes on every commit and the whole history on every push, and CI scans the
 whole history again on every pull request.
 
+The `minimatch` override is 11.0.9, a major Stryker doesn't ask for, because no
+10.x release is patched. Drop it once a Stryker release asks for a patched
+`minimatch` and `bun audit` stays clean without it.
+
 ## Architecture
 
 This repo is the file-I/O shell around two published packages that own every
