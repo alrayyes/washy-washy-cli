@@ -1,11 +1,11 @@
-# Drops the 23 rules Prettier decides for itself, so the two can't disagree
+# Drops the 23 rules Biome decides for itself, so the two can't disagree
 # about the same character. markdownlint ships and maintains this list beside
 # the rules, which is why it isn't hand-picked here.
 extends: "markdownlint/style/prettier"
 
 config:
   # Prose wraps where it reads best; a hard column limit fights that. The
-  # style above already turns this off too (Prettier reflows prose, on the
+  # style above already turns this off too (Biome reflows prose, on the
   # grounds that it always does — which on `proseWrap: preserve` it never
   # does), so it stays off on purpose, said here rather than inherited by
   # accident.
@@ -18,7 +18,7 @@ config:
   #
   # <a> and <p> come with it, for the gallery of all six sheets: each picture
   # links to the PDF it was shot from, and the three sit in a row. A Markdown
-  # table would do the layout, but Prettier pads its cells and LTeX reads that
+  # table would do the layout, but Biome pads its cells and LTeX reads that
   # padding as a repeated space — a table there fails the prose gate, and these
   # three tags do not.
   MD033:

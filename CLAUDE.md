@@ -31,7 +31,7 @@ other one.
   — the same thing without Bun on the host. CI builds and runs it too, so a
   `Dockerfile` that lints and does not work fails there; releases push it to GHCR
 - `bun run check` — every linter, `tsc --noEmit` and the tests, in that order
-- `bun run format` — Prettier over the Markdown and YAML; it owns those and nothing else
+- `bun run format` — Biome over the Markdown and YAML; it owns those and nothing else
 - `bun test test/config.test.ts` — one file, when iterating
 
 ## Gotchas

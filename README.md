@@ -58,17 +58,53 @@ the top of it. All six come from the generic appliances and chart in
 **On the phone**, top of each sheet:
 
 <p>
-  <a href="docs/washy-washy-phone.pdf"><img src="docs/phone.png" alt="The phone sheet: loads, the dial legend and the first card" width="150"></a>
-  <a href="docs/washy-washy-phone-washing.pdf"><img src="docs/phone-washing.png" alt="The washing-only phone sheet, with no iron on the cards" width="150"></a>
-  <a href="docs/washy-washy-phone-ironing.pdf"><img src="docs/phone-ironing.png" alt="The ironing-only phone sheet, one card per thermostat position" width="150"></a>
+  <a href="docs/washy-washy-phone.pdf"
+    ><img
+      src="docs/phone.png"
+      alt="The phone sheet: loads, the dial legend and the first card"
+      width="150"
+    ></a
+  >
+  <a href="docs/washy-washy-phone-washing.pdf"
+    ><img
+      src="docs/phone-washing.png"
+      alt="The washing-only phone sheet, with no iron on the cards"
+      width="150"
+    ></a
+  >
+  <a href="docs/washy-washy-phone-ironing.pdf"
+    ><img
+      src="docs/phone-ironing.png"
+      alt="The ironing-only phone sheet, one card per thermostat position"
+      width="150"
+    ></a
+  >
 </p>
 
 **Printable**, the reference sheet each one opens with:
 
 <p>
-  <a href="docs/washy-washy-print.pdf"><img src="docs/print.png" alt="The reference sheet: loads, an at-a-glance table and the compatibility matrix" width="200"></a>
-  <a href="docs/washy-washy-print-washing.pdf"><img src="docs/print-washing.png" alt="The washing-only reference sheet, with no iron column" width="200"></a>
-  <a href="docs/washy-washy-print-ironing.pdf"><img src="docs/print-ironing.png" alt="The ironing-only reference sheet, every pile against its thermostat position" width="200"></a>
+  <a href="docs/washy-washy-print.pdf"
+    ><img
+      src="docs/print.png"
+      alt="The reference sheet: loads, an at-a-glance table and the compatibility matrix"
+      width="200"
+    ></a
+  >
+  <a href="docs/washy-washy-print-washing.pdf"
+    ><img
+      src="docs/print-washing.png"
+      alt="The washing-only reference sheet, with no iron column"
+      width="200"
+    ></a
+  >
+  <a href="docs/washy-washy-print-ironing.pdf"
+    ><img
+      src="docs/print-ironing.png"
+      alt="The ironing-only reference sheet, every pile against its thermostat position"
+      width="200"
+    ></a
+  >
 </p>
 
 Every picture is a link to the PDF it came out of. The printable ones open on
