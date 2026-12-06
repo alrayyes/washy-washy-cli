@@ -7,8 +7,10 @@
       "!out",
       "!reports",
       "!**/dist",
-      "!**/*.md",
-      "!**/reports"
+      "!**/reports",
+      "!node_modules",
+      "!CHANGELOG.md",
+      "!.claude"
     ]
   },
   "formatter": {
@@ -34,6 +36,22 @@
       "source": {
         "organizeImports": "on"
       }
+    }
+  },
+  "markdown": {
+    "parser": {
+      "frontmatter": true
+    },
+    "formatter": {
+      "enabled": true
+    },
+    "linter": {
+      "enabled": false
+    }
+  },
+  "yaml": {
+    "formatter": {
+      "enabled": true
     }
   }
 }

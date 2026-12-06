@@ -96,7 +96,7 @@ mutated afterwards.
 
 ```sh
 bun run check              # every linter, tsc --noEmit, then the tests
-bun run format             # let Prettier lay the Markdown and YAML out
+bun run format             # let Biome lay the Markdown and YAML out
 bun run lint:prose:advice  # Vale's style advice, warnings and all
 bun test                   # just the tests
 bun run examples           # redraw the PDFs the README links
@@ -140,11 +140,11 @@ and the picture renders at a different scale.
 
 Two formatters, split by file type and never overlapping. Biome owns everything
 it supports; Markdown and YAML are what it does not format, so those go to
-Prettier and `.prettierignore` names the file types Prettier must keep its hands
-off. Prettier runs before markdownlint, never after — Prettier decides the
+Biome and `.biomeignore` names the file types Biome must keep its hands
+off. Biome runs before markdownlint, never after — Biome decides the
 layout and markdownlint judges what came out, so the rules the two would argue
 over (list markers, list indentation, emphasis characters) are switched off on
-markdownlint's side. Nothing judges the YAML after Prettier has laid it out, so
+markdownlint's side. Nothing judges the YAML after Biome has laid it out, so
 `lint:yaml` is the check on its own.
 
 ## The prose is linted too
@@ -204,7 +204,7 @@ or end-to-end layer:
 ## The git hooks
 
 `lefthook.yml` runs the same commands CI does, so the two cannot drift. On
-commit, gitleaks scans the staged changes for secrets, Biome, Prettier and
+commit, gitleaks scans the staged changes for secrets, Biome, Biome and
 markdownlint fix what they can over the staged files and restage it, Vale checks
 the prose for errors, and commitlint reads the message. On push, gitleaks scans
 the whole history and every linter runs again in check mode over the whole tree,
@@ -332,6 +332,6 @@ already pins, so `nix run` fails on a hash mismatch until that pull request
 merges. `nix-flake` is a required check, so other pull requests are blocked
 until then too.
 
-`CHANGELOG.md` is written by `release-please`, and Prettier, markdownlint and
+`CHANGELOG.md` is written by `release-please`, and Biome, markdownlint and
 Vale are all told to leave it alone. Its bullets are the tool's; reformatting
 them by hand only lasts until the next release.
