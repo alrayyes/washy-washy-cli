@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.0.4](https://github.com/alrayyes/washy-washy-cli/compare/v4.0.3...v4.0.4) (2026-12-06)
+
+
+### Bug Fixes
+
+* **deps:** bump @washy-washy/pdf from 2.6.6 to 2.6.7 ([3b6ec49](https://github.com/alrayyes/washy-washy-cli/commit/3b6ec491cec64711741b892a463f79f547bdd7eb))
+
 ## [4.0.3](https://github.com/alrayyes/washy-washy-cli/compare/v4.0.2...v4.0.3) (2026-11-27)
 
 
