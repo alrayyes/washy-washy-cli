@@ -552,6 +552,8 @@ jobs:
   reports:
     needs: [check, mutation, ltex, vale, dockerfile, pdfs, nix-flake]
     runs-on: ubuntu-latest
+    outputs:
+      pages-artifact: ${{ steps.pages-artifact.outputs.name }}
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -566,9 +568,16 @@ jobs:
           COMMIT: ${{ github.sha }}
         run: |
           BUILD_DATE="$(date -u +%Y-%m-%dT%H:%M:%SZ)" bun scripts/assemble-reports.ts site/reports
+      # Passed on as an output, so rerunning only the deploy still asks for the
+      # artifact that was uploaded.
+      - id: pages-artifact
+        run: echo "name=github-pages-${{ github.run_attempt }}" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         if: github.event_name == 'push'
         with:
+          # Named per attempt: a rerun keeps the earlier attempt's artifact, and
+          # deploy-pages fails when two share a name.
+          name: ${{ steps.pages-artifact.outputs.name }}
           path: site/
 
   # The repo's one Pages deployment, from GitHub Actions rather than a branch.
@@ -588,6 +597,8 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+        with:
+          artifact_name: ${{ needs.reports.outputs.pages-artifact }}
       # The deploy succeeds whether or not the files are where the catalogue
       # expects them, so fetch the real one. Retries cover the CDN catching up.
       - name: Check the coverage report is served
