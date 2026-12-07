@@ -8,21 +8,18 @@ name: dependabot auto-merge
 
 on: pull_request_target
 
-permissions:
-  contents: read
+# The one step uses RELEASE_TOKEN, so the default token needs nothing.
+permissions: {}
 
 jobs:
   auto-merge:
     # pull_request_target runs with write access against the base repository,
     # so it must never check out or execute the pull request's code. This job
-    # runs one gh command and nothing else. The actor check is what stops a
-    # branch named to look like Dependabot's from reaching it.
-    if: github.event.pull_request.user.login == 'dependabot[bot]'
+    # runs one gh command and nothing else. The gate takes only a pull request
+    # Dependabot opened from a branch of this repository, never a fork's.
+    if: github.event.pull_request.user.login == 'dependabot[bot]' && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 5
-    permissions:
-      contents: write
-      pull-requests: write
     steps:
       # Squashed with a subject commitlint accepts. Dependabot writes "Bump x
       # from a to b" and config-conventional refuses the capital B, so the
