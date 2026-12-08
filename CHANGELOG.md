@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.0.5](https://github.com/alrayyes/washy-washy-cli/compare/v4.0.4...v4.0.5) (2026-12-08)
+
+
+### Bug Fixes
+
+* **deps:** bump @washy-washy/core from 2.0.1 to 2.0.2 ([a80cc50](https://github.com/alrayyes/washy-washy-cli/commit/a80cc504e9054d3cee5190b7aa3f773c9510a845))
+
 ## [4.0.4](https://github.com/alrayyes/washy-washy-cli/compare/v4.0.3...v4.0.4) (2026-12-06)
 
 
