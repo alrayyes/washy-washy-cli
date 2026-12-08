@@ -21,7 +21,7 @@
         # and the three hashes below together, from release.yml once a
         # release's assets exist -- release-please can't, since it bumps
         # versions before there is anything to hash.
-        version = "4.0.4";
+        version = "4.0.5";
 
         # A prebuilt binary, wrapped rather than built from source --
         # unlike this account's Go/Python flakes (movie-planner,
@@ -43,11 +43,11 @@
         archInfo = {
           x86_64-linux = {
             bunArch = "x64";
-            hash = "sha256-nVEGH6VQlbRekykB5ZQ4XElymGnjN4v2MLf8nl3oOa0=";
+            hash = "sha256-yJ20/2zdOQIfT3SIJRKB/bFlAofHF8wihkBhnHHhzqM=";
           };
           aarch64-linux = {
             bunArch = "arm64";
-            hash = "sha256-rNyeQmDEpDyIUr5o/dNFSOO1TCK0QvQInuxBIi3wSBg=";
+            hash = "sha256-b/1LQbe0KzvyVXik9KKqNHOCQFb8HPkatVnVEpnqFgA=";
           };
         }.${system};
 
@@ -66,7 +66,7 @@
         manPage = pkgs.fetchurl {
           name = "washy-washy-cli.1.gz";
           url = "https://github.com/alrayyes/washy-washy-cli/releases/download/v${version}/washy-washy-cli.1.gz";
-          hash = "sha256-DVK/KCqaJwpZD2mtOrd0uFn2kN2LqQBNu71ndJ0T7uk=";
+          hash = "sha256-Mcq9Y0fN3p8C+c2Mwd2D6DD83u9mpaEWeKm1xzNzYHw=";
         };
       in
       {
