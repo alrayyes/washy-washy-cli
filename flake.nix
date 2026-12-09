@@ -92,6 +92,12 @@
             homepage = "https://github.com/alrayyes/washy-washy-cli";
             license = pkgs.lib.licenses.gpl3Plus;
             mainProgram = "washy-washy-cli";
+            maintainers = [
+              {
+                name = "Ryan Kes";
+                email = "alias+nix@ryankes.eu";
+              }
+            ];
             platforms = [
               "x86_64-linux"
               "aarch64-linux"
