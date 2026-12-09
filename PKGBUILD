@@ -1,4 +1,4 @@
-# Maintainer: Ryan Kes <ryan@andthensome.nl>
+# Maintainer: Ryan Kes <alias+aur@ryankes.eu>
 #
 # Binary package: the release job already produces a Bun-compiled,
 # self-contained Linux binary per arch (see
