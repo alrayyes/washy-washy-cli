@@ -36,7 +36,7 @@
   },
   "dependencies": {
     "@washy-washy/core": "2.0.2",
-    "@washy-washy/pdf": "2.6.7"
+    "@washy-washy/pdf": "2.6.8"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.11",
