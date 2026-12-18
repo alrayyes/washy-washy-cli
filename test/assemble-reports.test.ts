@@ -11,7 +11,7 @@ beforeEach(async () => {
   root = await mkdtemp(join(tmpdir(), "reports-in-"));
   out = await mkdtemp(join(tmpdir(), "reports-out-"));
   await mkdir(join(root, "coverage/html"), { recursive: true });
-  await writeFile(join(root, "junit.xml"), "<testsuites/>");
+  await writeFile(join(root, "junit.xml"), '<testsuites><testcase name="works"/></testsuites>');
   await writeFile(join(root, "coverage/lcov.info"), "TN:\nend_of_record\n");
   await writeFile(join(root, "coverage/coverage.xml"), "<coverage/>");
   await writeFile(join(root, "coverage/html/index.html"), "<html>cov</html>");
@@ -27,7 +27,9 @@ const meta = { commit: "abc1234", date: "2026-10-09T10:00:00Z" };
 describe("assembleReports", () => {
   test("lays the tests and coverage out as the site serves them", async () => {
     await assembleReports({ root, out, ...meta });
-    expect(await readFile(join(out, "tests/unit.xml"), "utf8")).toBe("<testsuites/>");
+    expect(await readFile(join(out, "tests/unit.xml"), "utf8")).toBe(
+      '<testsuites><testcase name="works"/></testsuites>',
+    );
     expect(await readFile(join(out, "coverage/coverage.xml"), "utf8")).toBe("<coverage/>");
     expect(await readFile(join(out, "coverage/lcov.info"), "utf8")).toBe("TN:\nend_of_record\n");
     expect(await readFile(join(out, "coverage/index.html"), "utf8")).toBe("<html>cov</html>");
@@ -36,6 +38,7 @@ describe("assembleReports", () => {
   test("writes a tests page and a top-level index with the commit and date", async () => {
     await assembleReports({ root, out, ...meta });
     expect(await readFile(join(out, "tests/index.html"), "utf8")).toContain('href="unit.xml"');
+    expect(await readFile(join(out, "tests/index.html"), "utf8")).toContain("1 passed");
     const index = await readFile(join(out, "index.html"), "utf8");
     expect(index).toContain('href="tests/"');
     expect(index).toContain('href="coverage/"');
