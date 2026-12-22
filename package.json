@@ -49,7 +49,7 @@
     "markdownlint-cli2": "0.24.2",
     "pdf-lib": "1.17.1",
     "sort-package-json": "4.1.0",
-    "typescript": "7.0.2"
+    "typescript": "7.1.2"
   },
   "trustedDependencies": [
     "lefthook"
