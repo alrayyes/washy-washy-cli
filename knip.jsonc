@@ -1,0 +1,12 @@
+{
+  "$schema": "./node_modules/knip/schema.json",
+  "entry": [
+    "src/cli.ts!",
+    "scripts/{assemble-reports,new-config,release-type,screenshots,update-flake,validate-config}.ts!"
+  ],
+  "project": ["**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}!", "!test/**!", "!test-d/**!"],
+  // scdoc is a system package. Stryker's testRunner "bun" reads as its own
+  // runner; @hughescr's is installed.
+  "ignoreDependencies": ["@stryker-mutator/bun-runner"],
+  "ignoreBinaries": ["scdoc"]
+}
