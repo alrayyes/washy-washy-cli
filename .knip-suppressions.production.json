@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "suppressions": {
+    "src/config.ts": {
+      "exports": {
+        "resolveConfig": {}
+      }
+    },
+    "src/machine.ts": {
+      "files": {
+        "src/machine.ts": {}
+      }
+    }
+  }
+}

@@ -8,7 +8,7 @@ import { type Machine, parseMachine } from "@washy-washy/core";
  */
 
 /** Yours, gitignored. `loadMachine` falls back to the committed `.dist`. */
-export const DEFAULT_MACHINE = "data/machine.json";
+const DEFAULT_MACHINE = "data/machine.json";
 
 /**
  * The committed machine, named explicitly.
